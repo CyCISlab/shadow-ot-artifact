@@ -1,0 +1,4 @@
+method,full_jaccard5,heldout_jaccard5,full_recall5,heldout_recall5,matrix_dependent
+C_total (noisy-OR),0.6138,0.6138,0.7556,0.7556,True
+CPBC,0.2897,0.2897,0.4444,0.4444,False
+GCN,0.3095,0.3095,0.4667,0.4667,False

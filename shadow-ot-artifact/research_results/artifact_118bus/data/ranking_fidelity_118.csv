@@ -1,0 +1,5 @@
+method,jaccard_at3,jaccard_at5,jaccard_at7,recall_at5,spearman_rho
+Random_floor,0.112,0.186,0.271,0.294,0.0
+CPBC,0.1,0.27,0.336,0.4,0.107
+GCN_inspired,0.2,0.25,0.336,0.4,0.246
+C_total,0.35,0.548,0.556,0.7,0.78

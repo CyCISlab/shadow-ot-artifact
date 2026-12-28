@@ -1,0 +1,11 @@
+pair,n_a,n_b,n_pair,p_success_a,p_success_b,p_success_pair,verdict
+ip_camera+legacy_hmi,148,192,22,,,,insufficient_runs
+ip_camera+printer,148,192,218,0.0,0.0,0.0,monotone
+ip_camera+protocol_gateway,148,190,30,0.0,0.8526,0.0,significant_violation
+ip_camera+wireless_ap,148,148,264,0.0,0.0,0.0,monotone
+legacy_hmi+printer,192,192,239,0.849,0.0,0.8536,monotone
+legacy_hmi+protocol_gateway,192,190,292,0.849,0.8526,0.8082,dip_not_significant
+legacy_hmi+wireless_ap,192,148,124,0.849,0.0,0.8548,monotone
+printer+protocol_gateway,192,190,63,0.0,0.8526,0.8413,dip_not_significant
+printer+wireless_ap,192,148,115,0.0,0.0,0.0,monotone
+protocol_gateway+wireless_ap,190,148,160,0.8526,0.0,0.8875,monotone

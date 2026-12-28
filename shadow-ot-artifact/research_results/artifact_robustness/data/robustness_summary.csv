@@ -1,0 +1,2 @@
+mean_abs_delta_c_total,min_abs_delta_c_total,max_abs_delta_c_total,mean_spearman_full_vs_heldout,min_spearman_full_vs_heldout,top5_unchanged_n,n_compositions,subsample_trials,subsample_top5_reproduced,wilcoxon_j3_noisyor_vs_max_p,n_compositions_differing_at_k3
+0.003871,0.001367,0.007977,0.9939,0.9758,18,18,360,360,0.3173,1

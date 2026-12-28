@@ -1,0 +1,7 @@
+composition,n_runs,n_success,success_rate,wilson_lo,wilson_hi,mean_load_shed_mw_when_success
+legacy_hmi,300,279,0.93,0.8954,0.9538,2260.6
+protocol_gateway,300,265,0.8833,0.8421,0.9149,2209.2
+ip_camera,300,0,0.0,0.0,0.0126,0.0
+printer,299,0,0.0,0.0,0.0127,0.0
+wireless_ap,300,0,0.0,0.0,0.0126,0.0
+ip_camera+wireless_ap,300,0,0.0,0.0,0.0126,0.0
