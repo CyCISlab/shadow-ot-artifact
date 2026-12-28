@@ -1,0 +1,4 @@
+method_a,method_b,n_pairs,median_a,median_b,wilcoxon_stat,p_two_sided,p_one_sided_greater
+c_total,cpbc,18,0.6667,0.25,0.0,0.000183,9.1e-05
+c_total,gcn,18,0.6667,0.25,0.0,0.000218,0.000109
+cpbc,gcn,18,0.25,0.25,13.5,0.4795,0.76025
