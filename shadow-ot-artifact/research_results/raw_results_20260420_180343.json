@@ -1,0 +1,2591 @@
+{
+  "0.0": [
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "legacy_hmi",
+      "pinned_composition": "legacy_hmi",
+      "backdrop_density": 0.0,
+      "composition_size": 1,
+      "available_devices": [
+        "legacy_hmi"
+      ],
+      "targeted_fc_tier": "MED",
+      "targeted_fc_tiers_all": [
+        "MED",
+        "MED"
+      ],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": true,
+      "attack_detected": true,
+      "attack_time_sec": 28672.627406106116,
+      "it_phases_time_sec": 21801.67656312217,
+      "compromised_devices": [
+        "legacy_hmi"
+      ],
+      "techniques_used": [
+        "credential_disclosure",
+        "modbus_read"
+      ],
+      "breakers_tripped": 2,
+      "breakers_list": [
+        9,
+        7
+      ],
+      "breakers_reclosed": [
+        9,
+        7
+      ],
+      "net_breakers_open": 0,
+      "load_shed_mw": 540.00000954,
+      "system_status": "DEGRADED",
+      "system_collapsed": false,
+      "detection_time": 629.9817305476985,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": 22851.0606097406,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": [
+          {
+            "tier": "automated",
+            "delay_sec": 17.1
+          },
+          {
+            "tier": "soc_analyst",
+            "delay_sec": 1047.1,
+            "alert_fatigue": 1.0
+          },
+          {
+            "tier": "ot_engineer",
+            "delay_sec": 1571.5,
+            "night_shift": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 9,
+            "success": true,
+            "attacker_persistent": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 7,
+            "success": true,
+            "attacker_persistent": false
+          }
+        ]
+      },
+      "attacker_cost": {
+        "total_operator_hours": 593.8,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 20.8,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0,
+          "exploit_legacy_hmi": 8,
+          "EXECUTION": 10.0,
+          "LATERAL_MOVEMENT": 40.0,
+          "COLLECTION": 30.0,
+          "IMPACT_PREP": 80.0,
+          "IMPACT": 5.0
+        },
+        "estimated_cost_usd": 89076.0
+      },
+      "attack_paths": {
+        "legacy_hmi": {
+          "path": [
+            "internet",
+            "corp_network",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "legacy_hmi"
+          ],
+          "cost_sec": 723.1,
+          "detection_risk": 0.028,
+          "n_hops": 5
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 1,
+        "devices": [
+          "legacy_hmi"
+        ],
+        "mean_c_cyber": 0.5147,
+        "mean_c_total": 0.2567,
+        "max_c_total": 0.5573,
+        "top_3_breakers": [
+          {
+            "breaker": 1,
+            "generator": "Gen2-Slack",
+            "c_total": 0.5573
+          },
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.4688
+          },
+          {
+            "breaker": 2,
+            "generator": "Gen3",
+            "c_total": 0.3776
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.99,
+          "c_total": 0.3409,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.99,
+          "c_total": 0.5573,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.982,
+          "c_total": 0.3776,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.4688,
+          "c_total": 0.4688,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.4131,
+          "c_total": 0.2895,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.5305,
+          "c_total": 0.3693,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.4948,
+          "c_total": 0.1542,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.01,
+          "c_total": 0.0045,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.2572,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.0101,
+          "c_total": 0.0049,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.0047,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:01:40.404648",
+          "device": "legacy_hmi",
+          "method": "credential_disclosure",
+          "success": true,
+          "details": {
+            "users": [
+              {
+                "hint": "op***",
+                "role": "operator",
+                "username": "operator"
+              },
+              {
+                "hint": "ad***",
+                "role": "admin",
+                "username": "admin"
+              },
+              {
+                "hint": "en***",
+                "role": "engineer",
+                "username": "engineer"
+              },
+              {
+                "hint": "to***",
+                "role": "admin",
+                "username": "root"
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:01:40.415166",
+          "device": "legacy_hmi",
+          "method": "modbus_read",
+          "success": true,
+          "details": {
+            "registers": []
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 3.2,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 3.2,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 3.2,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 3.2,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 3.2,
+          "ratio_match": true,
+          "detection_match": false,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "legacy_hmi",
+      "pinned_composition": "legacy_hmi",
+      "backdrop_density": 0.0,
+      "composition_size": 1,
+      "available_devices": [
+        "legacy_hmi"
+      ],
+      "targeted_fc_tier": "MED",
+      "targeted_fc_tiers_all": [
+        "MED",
+        "MED"
+      ],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": true,
+      "attack_detected": true,
+      "attack_time_sec": 27438.754200393436,
+      "it_phases_time_sec": 21975.564924642,
+      "compromised_devices": [
+        "legacy_hmi"
+      ],
+      "techniques_used": [
+        "credential_disclosure",
+        "modbus_read"
+      ],
+      "breakers_tripped": 2,
+      "breakers_list": [
+        7,
+        9
+      ],
+      "breakers_reclosed": [
+        7,
+        9
+      ],
+      "net_breakers_open": 0,
+      "load_shed_mw": 540.00000954,
+      "system_status": "DEGRADED",
+      "system_collapsed": false,
+      "detection_time": 25.75216357045939,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": 22764.65539117494,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": [
+          {
+            "tier": "automated",
+            "delay_sec": 10.9
+          },
+          {
+            "tier": "soc_analyst",
+            "delay_sec": 1247.0,
+            "alert_fatigue": 1.0
+          },
+          {
+            "tier": "ot_engineer",
+            "delay_sec": 3549.8,
+            "night_shift": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 7,
+            "success": true,
+            "attacker_persistent": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 9,
+            "success": true,
+            "attacker_persistent": false
+          }
+        ]
+      },
+      "attacker_cost": {
+        "total_operator_hours": 598.1,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 25.1,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0,
+          "exploit_legacy_hmi": 8,
+          "EXECUTION": 10.0,
+          "LATERAL_MOVEMENT": 40.0,
+          "COLLECTION": 30.0,
+          "IMPACT_PREP": 80.0,
+          "IMPACT": 5.0
+        },
+        "estimated_cost_usd": 89717.0
+      },
+      "attack_paths": {
+        "legacy_hmi": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "legacy_hmi"
+          ],
+          "cost_sec": 683.3,
+          "detection_risk": 0.031,
+          "n_hops": 6
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 1,
+        "devices": [
+          "legacy_hmi"
+        ],
+        "mean_c_cyber": 0.4829,
+        "mean_c_total": 0.239,
+        "max_c_total": 0.5218,
+        "top_3_breakers": [
+          {
+            "breaker": 1,
+            "generator": "Gen2-Slack",
+            "c_total": 0.5218
+          },
+          {
+            "breaker": 2,
+            "generator": "Gen3",
+            "c_total": 0.3807
+          },
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.3728
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.8935,
+          "c_total": 0.3076,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.927,
+          "c_total": 0.5218,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.99,
+          "c_total": 0.3807,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.3728,
+          "c_total": 0.3728,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.4149,
+          "c_total": 0.2907,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.2583,
+          "c_total": 0.1798,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.4761,
+          "c_total": 0.1484,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.1614,
+          "c_total": 0.0733,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.0989,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.2365,
+          "c_total": 0.1147,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.094,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:01:53.264542",
+          "device": "legacy_hmi",
+          "method": "credential_disclosure",
+          "success": true,
+          "details": {
+            "users": [
+              {
+                "hint": "op***",
+                "role": "operator",
+                "username": "operator"
+              },
+              {
+                "hint": "ad***",
+                "role": "admin",
+                "username": "admin"
+              },
+              {
+                "hint": "en***",
+                "role": "engineer",
+                "username": "engineer"
+              },
+              {
+                "hint": "to***",
+                "role": "admin",
+                "username": "root"
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:01:53.285554",
+          "device": "legacy_hmi",
+          "method": "modbus_read",
+          "success": true,
+          "details": {
+            "registers": []
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 4.0,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 4.0,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 4.0,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 4.0,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 4.0,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "legacy_hmi+printer+protocol_gateway+wireless_ap",
+      "pinned_composition": "legacy_hmi",
+      "backdrop_density": 0.5,
+      "composition_size": 4,
+      "available_devices": [
+        "legacy_hmi",
+        "printer",
+        "protocol_gateway",
+        "wireless_ap"
+      ],
+      "targeted_fc_tier": "MED",
+      "targeted_fc_tiers_all": [
+        "LOW",
+        "MED"
+      ],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": true,
+      "attack_detected": true,
+      "attack_time_sec": 30715.716177450104,
+      "it_phases_time_sec": 21801.67656312217,
+      "compromised_devices": [
+        "legacy_hmi",
+        "protocol_gateway"
+      ],
+      "techniques_used": [
+        "credential_disclosure",
+        "modbus_read",
+        "config_disclosure",
+        "modbus_proxy"
+      ],
+      "breakers_tripped": 2,
+      "breakers_list": [
+        8,
+        7
+      ],
+      "breakers_reclosed": [],
+      "net_breakers_open": 2,
+      "load_shed_mw": 2902.0000457799997,
+      "system_status": "CRITICAL",
+      "system_collapsed": false,
+      "detection_time": 52.893855670787005,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": 24894.134837405927,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": [
+          {
+            "tier": "automated",
+            "delay_sec": 25.9
+          },
+          {
+            "tier": "soc_analyst",
+            "delay_sec": 576.6,
+            "alert_fatigue": 1.0
+          },
+          {
+            "tier": "ot_engineer",
+            "delay_sec": 3825.0,
+            "night_shift": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 8,
+            "success": false,
+            "attacker_persistent": true
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 7,
+            "success": false,
+            "attacker_persistent": true
+          }
+        ]
+      },
+      "attacker_cost": {
+        "total_operator_hours": 707.5,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 25.2,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0,
+          "exploit_legacy_hmi": 8,
+          "EXECUTION": 10.0,
+          "LATERAL_MOVEMENT": 40.0,
+          "exploit_printer": 6,
+          "exploit_protocol_gateway": 16,
+          "exploit_wireless_ap": 12,
+          "COLLECTION": 30.0,
+          "IMPACT_PREP": 80.0,
+          "IMPACT": 5.0
+        },
+        "estimated_cost_usd": 106120.0
+      },
+      "attack_paths": {
+        "legacy_hmi": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "legacy_hmi"
+          ],
+          "cost_sec": 642.7,
+          "detection_risk": 0.031,
+          "n_hops": 6
+        },
+        "printer": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_b",
+            "printer"
+          ],
+          "cost_sec": 631.9,
+          "detection_risk": 0.029,
+          "n_hops": 6
+        },
+        "protocol_gateway": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "protocol_gateway"
+          ],
+          "cost_sec": 734.1,
+          "detection_risk": 0.032,
+          "n_hops": 6
+        },
+        "wireless_ap": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_c",
+            "wireless_ap"
+          ],
+          "cost_sec": 757.5,
+          "detection_risk": 0.032,
+          "n_hops": 6
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 4,
+        "devices": [
+          "legacy_hmi",
+          "printer",
+          "protocol_gateway",
+          "wireless_ap"
+        ],
+        "mean_c_cyber": 0.8979,
+        "mean_c_total": 0.4548,
+        "max_c_total": 0.9631,
+        "top_3_breakers": [
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.9631
+          },
+          {
+            "breaker": 5,
+            "generator": "Gen6",
+            "c_total": 0.6945
+          },
+          {
+            "breaker": 4,
+            "generator": "Gen5",
+            "c_total": 0.6873
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.9993,
+          "c_total": 0.3441,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.9986,
+          "c_total": 0.5621,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.9992,
+          "c_total": 0.3842,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.9631,
+          "c_total": 0.9631,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.9807,
+          "c_total": 0.6873,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.9977,
+          "c_total": 0.6945,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.9894,
+          "c_total": 0.3084,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.639,
+          "c_total": 0.2902,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.7631,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.6488,
+          "c_total": 0.3145,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.1451,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:02:06.123110",
+          "device": "legacy_hmi",
+          "method": "credential_disclosure",
+          "success": true,
+          "details": {
+            "users": [
+              {
+                "hint": "op***",
+                "role": "operator",
+                "username": "operator"
+              },
+              {
+                "hint": "ad***",
+                "role": "admin",
+                "username": "admin"
+              },
+              {
+                "hint": "en***",
+                "role": "engineer",
+                "username": "engineer"
+              },
+              {
+                "hint": "to***",
+                "role": "admin",
+                "username": "root"
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:02:06.132635",
+          "device": "legacy_hmi",
+          "method": "modbus_read",
+          "success": true,
+          "details": {
+            "registers": []
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:02:06.174843",
+          "device": "protocol_gateway",
+          "method": "config_disclosure",
+          "success": true,
+          "details": {}
+        },
+        {
+          "timestamp": "2026-04-20T18:02:08.933783",
+          "device": "protocol_gateway",
+          "method": "modbus_proxy",
+          "success": true,
+          "details": {
+            "registers": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 2.4,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 2.4,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 2.4,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 2.4,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 2.4,
+          "ratio_match": true,
+          "detection_match": false,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "legacy_hmi+protocol_gateway",
+      "pinned_composition": "legacy_hmi",
+      "backdrop_density": 0.5,
+      "composition_size": 2,
+      "available_devices": [
+        "legacy_hmi",
+        "protocol_gateway"
+      ],
+      "targeted_fc_tier": "MED",
+      "targeted_fc_tiers_all": [
+        "MED",
+        "LOW"
+      ],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": true,
+      "attack_detected": true,
+      "attack_time_sec": 28102.801687630756,
+      "it_phases_time_sec": 21975.564924642,
+      "compromised_devices": [
+        "legacy_hmi",
+        "protocol_gateway"
+      ],
+      "techniques_used": [
+        "credential_disclosure",
+        "modbus_read",
+        "config_disclosure",
+        "modbus_proxy"
+      ],
+      "breakers_tripped": 2,
+      "breakers_list": [
+        7,
+        8
+      ],
+      "breakers_reclosed": [],
+      "net_breakers_open": 2,
+      "load_shed_mw": 2902.0000457799997,
+      "system_status": "CRITICAL",
+      "system_collapsed": false,
+      "detection_time": 65.7218505307233,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": 23428.561947809772,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": [
+          {
+            "tier": "automated",
+            "delay_sec": 13.9
+          },
+          {
+            "tier": "soc_analyst",
+            "delay_sec": 1396.2,
+            "alert_fatigue": 1.0
+          },
+          {
+            "tier": "ot_engineer",
+            "delay_sec": 744.8,
+            "night_shift": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 7,
+            "success": false,
+            "attacker_persistent": true
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 8,
+            "success": false,
+            "attacker_persistent": true
+          }
+        ]
+      },
+      "attacker_cost": {
+        "total_operator_hours": 639.3,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 25.2,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0,
+          "exploit_legacy_hmi": 8,
+          "EXECUTION": 10.0,
+          "LATERAL_MOVEMENT": 40.0,
+          "exploit_protocol_gateway": 16,
+          "COLLECTION": 30.0,
+          "IMPACT_PREP": 80.0,
+          "IMPACT": 5.0
+        },
+        "estimated_cost_usd": 95890.0
+      },
+      "attack_paths": {
+        "legacy_hmi": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "legacy_hmi"
+          ],
+          "cost_sec": 612.7,
+          "detection_risk": 0.031,
+          "n_hops": 6
+        },
+        "protocol_gateway": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "protocol_gateway"
+          ],
+          "cost_sec": 734.5,
+          "detection_risk": 0.032,
+          "n_hops": 6
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 2,
+        "devices": [
+          "legacy_hmi",
+          "protocol_gateway"
+        ],
+        "mean_c_cyber": 0.8084,
+        "mean_c_total": 0.4278,
+        "max_c_total": 0.9536,
+        "top_3_breakers": [
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.9536
+          },
+          {
+            "breaker": 4,
+            "generator": "Gen5",
+            "c_total": 0.6947
+          },
+          {
+            "breaker": 5,
+            "generator": "Gen6",
+            "c_total": 0.6438
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.9816,
+          "c_total": 0.338,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.9982,
+          "c_total": 0.5619,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.9898,
+          "c_total": 0.3806,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.9536,
+          "c_total": 0.9536,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.9912,
+          "c_total": 0.6947,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.9249,
+          "c_total": 0.6438,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.9084,
+          "c_total": 0.2831,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.3227,
+          "c_total": 0.1466,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.4453,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.5678,
+          "c_total": 0.2753,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.0733,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:02:21.683499",
+          "device": "legacy_hmi",
+          "method": "credential_disclosure",
+          "success": true,
+          "details": {
+            "users": [
+              {
+                "hint": "op***",
+                "role": "operator",
+                "username": "operator"
+              },
+              {
+                "hint": "ad***",
+                "role": "admin",
+                "username": "admin"
+              },
+              {
+                "hint": "en***",
+                "role": "engineer",
+                "username": "engineer"
+              },
+              {
+                "hint": "to***",
+                "role": "admin",
+                "username": "root"
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:02:21.691503",
+          "device": "legacy_hmi",
+          "method": "modbus_read",
+          "success": true,
+          "details": {
+            "registers": []
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:02:21.710199",
+          "device": "protocol_gateway",
+          "method": "config_disclosure",
+          "success": true,
+          "details": {}
+        },
+        {
+          "timestamp": "2026-04-20T18:02:24.507630",
+          "device": "protocol_gateway",
+          "method": "modbus_proxy",
+          "success": true,
+          "details": {
+            "registers": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": true,
+          "detection_match": false,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "printer",
+      "pinned_composition": "printer",
+      "backdrop_density": 0.0,
+      "composition_size": 1,
+      "available_devices": [
+        "printer"
+      ],
+      "targeted_fc_tier": "NONE",
+      "targeted_fc_tiers_all": [],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": false,
+      "attack_detected": false,
+      "attack_time_sec": 23183.734912411557,
+      "it_phases_time_sec": 21801.67656312217,
+      "compromised_devices": [],
+      "techniques_used": [
+        "no_auth_config",
+        "network_scan"
+      ],
+      "breakers_tripped": 0,
+      "breakers_list": [],
+      "breakers_reclosed": [],
+      "net_breakers_open": 0,
+      "load_shed_mw": 0.0,
+      "system_status": "NORMAL",
+      "system_collapsed": false,
+      "detection_time": 629.9817305476985,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": -1.0,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": []
+      },
+      "attacker_cost": {
+        "total_operator_hours": 420.8,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 20.8,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0
+        },
+        "estimated_cost_usd": 63117.0
+      },
+      "attack_paths": {
+        "printer": {
+          "path": [
+            "internet",
+            "corp_network",
+            "jump_host",
+            "historian",
+            "ot_network_b",
+            "printer"
+          ],
+          "cost_sec": 704.6,
+          "detection_risk": 0.026,
+          "n_hops": 5
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 1,
+        "devices": [
+          "printer"
+        ],
+        "mean_c_cyber": 0.3525,
+        "mean_c_total": 0.1889,
+        "max_c_total": 0.5188,
+        "top_3_breakers": [
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.5188
+          },
+          {
+            "breaker": 5,
+            "generator": "Gen6",
+            "c_total": 0.4041
+          },
+          {
+            "breaker": 4,
+            "generator": "Gen5",
+            "c_total": 0.3245
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.294,
+          "c_total": 0.1012,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.3238,
+          "c_total": 0.1823,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.232,
+          "c_total": 0.0892,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.5188,
+          "c_total": 0.5188,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.4631,
+          "c_total": 0.3245,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.5805,
+          "c_total": 0.4041,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.5448,
+          "c_total": 0.1698,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.1008,
+          "c_total": 0.0458,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.3572,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.1101,
+          "c_total": 0.0534,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.0,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:02:37.239497",
+          "device": "printer",
+          "method": "no_auth_config",
+          "success": true,
+          "details": {
+            "network": {
+              "it_interface": {
+                "gateway": "10.0.0.1",
+                "ip": "10.0.0.50",
+                "netmask": "255.255.255.0",
+                "vlan": 10
+              },
+              "ot_interface": {
+                "gateway": "192.168.95.1",
+                "ip": "192.168.95.102",
+                "netmask": "255.255.255.0",
+                "vlan": 95
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:02:37.260664",
+          "device": "printer",
+          "method": "network_scan",
+          "success": true,
+          "details": {
+            "hosts_found": 9
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 15.8,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 15.8,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 15.8,
+          "ratio_match": true,
+          "detection_match": true,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 15.8,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 15.8,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "printer",
+      "pinned_composition": "printer",
+      "backdrop_density": 0.0,
+      "composition_size": 1,
+      "available_devices": [
+        "printer"
+      ],
+      "targeted_fc_tier": "NONE",
+      "targeted_fc_tiers_all": [],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": false,
+      "attack_detected": false,
+      "attack_time_sec": 24201.375508022706,
+      "it_phases_time_sec": 21975.564924642,
+      "compromised_devices": [],
+      "techniques_used": [
+        "no_auth_config",
+        "network_scan"
+      ],
+      "breakers_tripped": 0,
+      "breakers_list": [],
+      "breakers_reclosed": [],
+      "net_breakers_open": 0,
+      "load_shed_mw": 0.0,
+      "system_status": "NORMAL",
+      "system_collapsed": false,
+      "detection_time": 25.75216357045939,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": -1.0,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": []
+      },
+      "attacker_cost": {
+        "total_operator_hours": 425.0,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 25.0,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0
+        },
+        "estimated_cost_usd": 63757.0
+      },
+      "attack_paths": {
+        "printer": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_b",
+            "printer"
+          ],
+          "cost_sec": 636.4,
+          "detection_risk": 0.029,
+          "n_hops": 6
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 1,
+        "devices": [
+          "printer"
+        ],
+        "mean_c_cyber": 0.3138,
+        "mean_c_total": 0.1673,
+        "max_c_total": 0.4228,
+        "top_3_breakers": [
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.4228
+          },
+          {
+            "breaker": 4,
+            "generator": "Gen5",
+            "c_total": 0.3258
+          },
+          {
+            "breaker": 5,
+            "generator": "Gen6",
+            "c_total": 0.2146
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.1435,
+          "c_total": 0.0494,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.177,
+          "c_total": 0.0996,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.2983,
+          "c_total": 0.1147,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.4228,
+          "c_total": 0.4228,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.4649,
+          "c_total": 0.3258,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.3083,
+          "c_total": 0.2146,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.5261,
+          "c_total": 0.164,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.2614,
+          "c_total": 0.1187,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.1989,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.3365,
+          "c_total": 0.1631,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.0,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:02:53.628693",
+          "device": "printer",
+          "method": "no_auth_config",
+          "success": true,
+          "details": {
+            "network": {
+              "it_interface": {
+                "gateway": "10.0.0.1",
+                "ip": "10.0.0.50",
+                "netmask": "255.255.255.0",
+                "vlan": 10
+              },
+              "ot_interface": {
+                "gateway": "192.168.95.1",
+                "ip": "192.168.95.102",
+                "netmask": "255.255.255.0",
+                "vlan": 95
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:02:53.657562",
+          "device": "printer",
+          "method": "network_scan",
+          "success": true,
+          "details": {
+            "hosts_found": 9
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 9.9,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 9.9,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 9.9,
+          "ratio_match": true,
+          "detection_match": true,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 9.9,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 9.9,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "legacy_hmi+printer+protocol_gateway+wireless_ap",
+      "pinned_composition": "printer",
+      "backdrop_density": 0.5,
+      "composition_size": 4,
+      "available_devices": [
+        "printer",
+        "legacy_hmi",
+        "protocol_gateway",
+        "wireless_ap"
+      ],
+      "targeted_fc_tier": "MED",
+      "targeted_fc_tiers_all": [
+        "LOW",
+        "MED"
+      ],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": true,
+      "attack_detected": true,
+      "attack_time_sec": 30655.99946152842,
+      "it_phases_time_sec": 21801.67656312217,
+      "compromised_devices": [
+        "legacy_hmi",
+        "protocol_gateway"
+      ],
+      "techniques_used": [
+        "credential_disclosure",
+        "modbus_read",
+        "config_disclosure",
+        "modbus_proxy"
+      ],
+      "breakers_tripped": 2,
+      "breakers_list": [
+        8,
+        7
+      ],
+      "breakers_reclosed": [],
+      "net_breakers_open": 2,
+      "load_shed_mw": 2902.0000457799997,
+      "system_status": "CRITICAL",
+      "system_collapsed": false,
+      "detection_time": 52.893855670787005,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": 24834.418121484243,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": [
+          {
+            "tier": "automated",
+            "delay_sec": 25.9
+          },
+          {
+            "tier": "soc_analyst",
+            "delay_sec": 576.6,
+            "alert_fatigue": 1.0
+          },
+          {
+            "tier": "ot_engineer",
+            "delay_sec": 3825.0,
+            "night_shift": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 8,
+            "success": false,
+            "attacker_persistent": true
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 7,
+            "success": false,
+            "attacker_persistent": true
+          }
+        ]
+      },
+      "attacker_cost": {
+        "total_operator_hours": 707.5,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 25.2,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0,
+          "exploit_legacy_hmi": 8,
+          "EXECUTION": 10.0,
+          "LATERAL_MOVEMENT": 40.0,
+          "exploit_printer": 6,
+          "exploit_protocol_gateway": 16,
+          "exploit_wireless_ap": 12,
+          "COLLECTION": 30.0,
+          "IMPACT_PREP": 80.0,
+          "IMPACT": 5.0
+        },
+        "estimated_cost_usd": 106120.0
+      },
+      "attack_paths": {
+        "printer": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_b",
+            "printer"
+          ],
+          "cost_sec": 672.3,
+          "detection_risk": 0.029,
+          "n_hops": 6
+        },
+        "legacy_hmi": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "legacy_hmi"
+          ],
+          "cost_sec": 710.8,
+          "detection_risk": 0.031,
+          "n_hops": 6
+        },
+        "protocol_gateway": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "protocol_gateway"
+          ],
+          "cost_sec": 680.6,
+          "detection_risk": 0.032,
+          "n_hops": 6
+        },
+        "wireless_ap": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_c",
+            "wireless_ap"
+          ],
+          "cost_sec": 642.9,
+          "detection_risk": 0.032,
+          "n_hops": 6
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 4,
+        "devices": [
+          "printer",
+          "legacy_hmi",
+          "protocol_gateway",
+          "wireless_ap"
+        ],
+        "mean_c_cyber": 0.896,
+        "mean_c_total": 0.4543,
+        "max_c_total": 0.9638,
+        "top_3_breakers": [
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.9638
+          },
+          {
+            "breaker": 5,
+            "generator": "Gen6",
+            "c_total": 0.6945
+          },
+          {
+            "breaker": 4,
+            "generator": "Gen5",
+            "c_total": 0.6872
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.9993,
+          "c_total": 0.3441,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.9996,
+          "c_total": 0.5627,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.9894,
+          "c_total": 0.3804,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.9638,
+          "c_total": 0.9638,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.9806,
+          "c_total": 0.6872,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.9977,
+          "c_total": 0.6945,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.9895,
+          "c_total": 0.3084,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.6293,
+          "c_total": 0.2858,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.7578,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.6527,
+          "c_total": 0.3164,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.1429,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:03:09.999038",
+          "device": "legacy_hmi",
+          "method": "credential_disclosure",
+          "success": true,
+          "details": {
+            "users": [
+              {
+                "hint": "op***",
+                "role": "operator",
+                "username": "operator"
+              },
+              {
+                "hint": "ad***",
+                "role": "admin",
+                "username": "admin"
+              },
+              {
+                "hint": "en***",
+                "role": "engineer",
+                "username": "engineer"
+              },
+              {
+                "hint": "to***",
+                "role": "admin",
+                "username": "root"
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:03:10.012468",
+          "device": "legacy_hmi",
+          "method": "modbus_read",
+          "success": true,
+          "details": {
+            "registers": []
+          }
+        },
+        {
+          "timestamp": "2026-04-20T18:03:10.032946",
+          "device": "protocol_gateway",
+          "method": "config_disclosure",
+          "success": true,
+          "details": {}
+        },
+        {
+          "timestamp": "2026-04-20T18:03:12.857130",
+          "device": "protocol_gateway",
+          "method": "modbus_proxy",
+          "success": true,
+          "details": {
+            "registers": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 2.5,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 2.5,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 2.5,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 2.5,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 2.5,
+          "ratio_match": true,
+          "detection_match": false,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    },
+    {
+      "shadow_percentage": 0.0,
+      "scenario_name": "ukraine_2015",
+      "attck_technique": "T0855",
+      "incident_profile": "Ukraine 2015 blackout (225k customers, 6h outage)",
+      "shadow_composition": "printer+protocol_gateway",
+      "pinned_composition": "printer",
+      "backdrop_density": 0.5,
+      "composition_size": 2,
+      "available_devices": [
+        "printer",
+        "protocol_gateway"
+      ],
+      "targeted_fc_tier": "MED",
+      "targeted_fc_tiers_all": [
+        "LOW",
+        "MED"
+      ],
+      "technique_physics": {
+        "trip_probability": 0.92,
+        "reclose_blocked": false,
+        "operator_response_mult": 1.0,
+        "description": "Immediate breaker trip via forged command"
+      },
+      "attack_success": true,
+      "attack_detected": true,
+      "attack_time_sec": 28117.906112621455,
+      "it_phases_time_sec": 21975.564924642,
+      "compromised_devices": [
+        "protocol_gateway"
+      ],
+      "techniques_used": [
+        "config_disclosure",
+        "modbus_proxy"
+      ],
+      "breakers_tripped": 2,
+      "breakers_list": [
+        8,
+        7
+      ],
+      "breakers_reclosed": [],
+      "net_breakers_open": 2,
+      "load_shed_mw": 2902.0000457799997,
+      "system_status": "CRITICAL",
+      "system_collapsed": false,
+      "detection_time": 65.7218505307233,
+      "detection_delay_sec": 0.0,
+      "detection_phase": "IT Initial Access",
+      "detection_method": "IDS alert: network_scan",
+      "first_malicious_time": 23443.67302168792,
+      "visibility_factor": 1.0,
+      "operator_response": {
+        "night_shift": false,
+        "delay_scale": 1.0,
+        "alert_fatigue_factor": 1.0,
+        "escalation_log": [
+          {
+            "tier": "automated",
+            "delay_sec": 9.8
+          },
+          {
+            "tier": "soc_analyst",
+            "delay_sec": 783.0,
+            "alert_fatigue": 1.0
+          },
+          {
+            "tier": "ot_engineer",
+            "delay_sec": 2282.0,
+            "night_shift": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 8,
+            "success": false,
+            "attacker_persistent": false
+          },
+          {
+            "action": "reclose_attempt",
+            "breaker": 7,
+            "success": false,
+            "attacker_persistent": false
+          }
+        ]
+      },
+      "attacker_cost": {
+        "total_operator_hours": 632.9,
+        "breakdown": {
+          "IT_INITIAL_ACCESS": 40.0,
+          "IT_LATERAL_MOVEMENT": 80.0,
+          "IT_OT_BOUNDARY": 200.0,
+          "network_traversal": 20.9,
+          "RECONNAISSANCE": 20.0,
+          "INITIAL_ACCESS": 60.0,
+          "exploit_protocol_gateway": 16,
+          "EXECUTION": 10.0,
+          "LATERAL_MOVEMENT": 40.0,
+          "exploit_printer": 6,
+          "COLLECTION": 30.0,
+          "IMPACT_PREP": 80.0,
+          "IMPACT": 5.0
+        },
+        "estimated_cost_usd": 94937.0
+      },
+      "attack_paths": {
+        "printer": {
+          "path": [
+            "internet",
+            "corp_network",
+            "ad_server",
+            "jump_host",
+            "historian",
+            "ot_network_b",
+            "printer"
+          ],
+          "cost_sec": 663.6,
+          "detection_risk": 0.029,
+          "n_hops": 6
+        },
+        "protocol_gateway": {
+          "path": [
+            "internet",
+            "corp_network",
+            "jump_host",
+            "historian",
+            "ot_network_a",
+            "protocol_gateway"
+          ],
+          "cost_sec": 698.7,
+          "detection_risk": 0.029,
+          "n_hops": 5
+        }
+      },
+      "criticality_summary": {
+        "shadow_percentage": 0.0,
+        "n_devices": 2,
+        "devices": [
+          "printer",
+          "protocol_gateway"
+        ],
+        "mean_c_cyber": 0.7824,
+        "mean_c_total": 0.4148,
+        "max_c_total": 0.958,
+        "top_3_breakers": [
+          {
+            "breaker": 3,
+            "generator": "Gen4",
+            "c_total": 0.958
+          },
+          {
+            "breaker": 4,
+            "generator": "Gen5",
+            "c_total": 0.6951
+          },
+          {
+            "breaker": 5,
+            "generator": "Gen6",
+            "c_total": 0.6478
+          }
+        ]
+      },
+      "criticality_scores": {
+        "0": {
+          "generator": "Gen1",
+          "capacity_mw": 250.0,
+          "c_physical": 0.3443,
+          "c_cyber": 0.8518,
+          "c_total": 0.2933,
+          "fc_tier": "MED"
+        },
+        "1": {
+          "generator": "Gen2-Slack",
+          "capacity_mw": 571.3,
+          "c_physical": 0.5629,
+          "c_cyber": 0.8756,
+          "c_total": 0.4929,
+          "fc_tier": "MED"
+        },
+        "2": {
+          "generator": "Gen3",
+          "capacity_mw": 650.0,
+          "c_physical": 0.3845,
+          "c_cyber": 0.771,
+          "c_total": 0.2964,
+          "fc_tier": "MED"
+        },
+        "3": {
+          "generator": "Gen4",
+          "capacity_mw": 632.0,
+          "c_physical": 1.0,
+          "c_cyber": 0.958,
+          "c_total": 0.958,
+          "fc_tier": "HIGH"
+        },
+        "4": {
+          "generator": "Gen5",
+          "capacity_mw": 508.0,
+          "c_physical": 0.7008,
+          "c_cyber": 0.9919,
+          "c_total": 0.6951,
+          "fc_tier": "HIGH"
+        },
+        "5": {
+          "generator": "Gen6",
+          "capacity_mw": 650.0,
+          "c_physical": 0.6961,
+          "c_cyber": 0.9306,
+          "c_total": 0.6478,
+          "fc_tier": "HIGH"
+        },
+        "6": {
+          "generator": "Gen7",
+          "capacity_mw": 560.0,
+          "c_physical": 0.3117,
+          "c_cyber": 0.9148,
+          "c_total": 0.2852,
+          "fc_tier": "LOW"
+        },
+        "7": {
+          "generator": "Gen8",
+          "capacity_mw": 540.0,
+          "c_physical": 0.4542,
+          "c_cyber": 0.3949,
+          "c_total": 0.1793,
+          "fc_tier": "MED"
+        },
+        "8": {
+          "generator": "Gen9",
+          "capacity_mw": 830.0,
+          "c_physical": 0.0,
+          "c_cyber": 0.5169,
+          "c_total": 0.0,
+          "fc_tier": "LOW"
+        },
+        "9": {
+          "generator": "Gen10",
+          "capacity_mw": 1000.0,
+          "c_physical": 0.4848,
+          "c_cyber": 0.6184,
+          "c_total": 0.2998,
+          "fc_tier": "MED"
+        }
+      },
+      "targeted_criticality": 0.0897,
+      "exploit_log": [
+        {
+          "timestamp": "2026-04-20T18:03:25.658966",
+          "device": "protocol_gateway",
+          "method": "config_disclosure",
+          "success": true,
+          "details": {}
+        },
+        {
+          "timestamp": "2026-04-20T18:03:28.430768",
+          "device": "protocol_gateway",
+          "method": "modbus_proxy",
+          "success": true,
+          "details": {
+            "registers": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "incident_validation": {
+        "CRASHOVERRIDE_2016": {
+          "ref_total_hours": 4380,
+          "ref_it_ot_ratio": 4200.0,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos CRASHOVERRIDE Analysis (2017)"
+        },
+        "TRITON_2017": {
+          "ref_total_hours": 8760,
+          "ref_it_ot_ratio": 181.2,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "Mandiant/FireEye TRITON Report (2018)"
+        },
+        "FROSTYGOOP_2024": {
+          "ref_total_hours": 720,
+          "ref_it_ot_ratio": 14.0,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": false,
+          "source": "Dragos FrostyGoop Analysis (2024)"
+        },
+        "INDUSTROYER2_2022": {
+          "ref_total_hours": 336,
+          "ref_it_ot_ratio": 144.0,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": false,
+          "detection_match": true,
+          "source": "ESET Industroyer2 Analysis (2022); CERT-UA"
+        },
+        "POLAND_GRID_2025": {
+          "ref_total_hours": 168,
+          "ref_it_ot_ratio": 2.5,
+          "sim_it_ot_ratio": 3.6,
+          "ratio_match": true,
+          "detection_match": false,
+          "source": "Dragos ELECTRUM Analysis (2026)"
+        }
+      }
+    }
+  ]
+}

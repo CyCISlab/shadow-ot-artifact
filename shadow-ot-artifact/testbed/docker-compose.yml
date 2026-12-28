@@ -1,0 +1,148 @@
+version: '3.8'
+
+# Shadow-OT testbed — public release composition.
+
+
+networks:
+  ot_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.95.0/24
+          gateway: 192.168.95.1
+
+  it_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
+          gateway: 10.0.0.1
+
+services:
+  # =========================================
+  # IP camera reference class
+  # =========================================
+  ip_camera:
+    build:
+      context: ./ip_camera
+      dockerfile: Dockerfile
+    container_name: shadow_ip_camera
+    hostname: ip-camera-reference
+    networks:
+      ot_network:
+        ipv4_address: 192.168.95.101
+    ports:
+      - "8020:80"     # HTTP management surface
+      - "8021:22"     # SSH banner-only stub
+      - "8023:5020"   # Modbus-pivot surface (FC03 read-only in public release)
+    environment:
+      - DEVICE_IP=192.168.95.101
+      - PLC_IP=192.168.95.2
+    restart: unless-stopped
+
+  # =========================================
+  # Network printer reference class
+  # =========================================
+  printer:
+    build:
+      context: ./printer
+      dockerfile: Dockerfile
+    container_name: shadow_printer
+    hostname: printer-reference
+    networks:
+      ot_network:
+        ipv4_address: 192.168.95.102
+      it_network:
+        ipv4_address: 10.0.0.50
+    ports:
+      - "8030:80"       # HTTP management surface
+      - "8031:9100"     # raw-9100 banner-only stub
+      - "8032:161/udp"  # SNMP responder shape
+    environment:
+      - OT_IP=192.168.95.102
+      - IT_IP=10.0.0.50
+    restart: unless-stopped
+
+  # =========================================
+  # Legacy HMI reference class
+  # =========================================
+  legacy_hmi:
+    build:
+      context: ./legacy_hmi
+      dockerfile: Dockerfile
+    container_name: shadow_legacy_hmi
+    hostname: legacy-hmi-reference
+    networks:
+      ot_network:
+        ipv4_address: 192.168.95.103
+    ports:
+      - "8040:80"    # HTTP HMI surface
+      - "8041:23"    # Telnet banner-only stub
+      - "8042:502"   # forwarded Modbus client surface
+    environment:
+      - HMI_IP=192.168.95.103
+      - PLC_IP=192.168.95.2
+    restart: unless-stopped
+
+  # =========================================
+  # Protocol-gateway reference class
+  # =========================================
+  protocol_gateway:
+    build:
+      context: ./protocol_gateway
+      dockerfile: Dockerfile
+    container_name: shadow_protocol_gateway
+    hostname: protocol-gateway-reference
+    networks:
+      ot_network:
+        ipv4_address: 192.168.95.104
+    ports:
+      - "8050:80"      # HTTP management surface
+      - "8051:502"     # Modbus
+      - "8052:20000"   # DNP3 (surface advertised; no protocol exploits)
+      - "8053:23"      # Telnet banner-only stub
+    environment:
+      - GATEWAY_IP=192.168.95.104
+      - PLC_IP=192.168.95.2
+    restart: unless-stopped
+
+  # =========================================
+  # Wireless AP reference class
+  # =========================================
+  wireless_ap:
+    build:
+      context: ./wireless_ap
+      dockerfile: Dockerfile
+    container_name: shadow_wireless_ap
+    hostname: wireless-ap-reference
+    networks:
+      ot_network:
+        ipv4_address: 192.168.95.105
+      it_network:
+        ipv4_address: 10.0.0.60
+    ports:
+      - "8060:80"       # HTTP management surface
+      - "8061:22"       # SSH banner-only stub
+      - "8062:161/udp"  # SNMP responder shape
+    environment:
+      - AP_IP=192.168.95.105
+    restart: unless-stopped
+
+  # =========================================
+  # Reference simulated PLC (Modbus responder)
+  # =========================================
+  sim_plc:
+    build:
+      context: ./sim_plc
+      dockerfile: Dockerfile
+    container_name: shadow_sim_plc
+    hostname: sim-plc-reference
+    networks:
+      ot_network:
+        ipv4_address: 192.168.95.2
+    ports:
+      - "8502:502"   # Modbus TCP
+      - "8580:80"    # HTTP status
+    environment:
+      - PLC_IP=192.168.95.2
+    restart: unless-stopped
